@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+*.gradle.lock
+
+# Android
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local Properties
+local.properties
+
+# Keystore
+*.keystore
+*.jks
+
+# Build artifacts
+/app/release/
+/app/debug/
+
+# Test results
+/test-results/

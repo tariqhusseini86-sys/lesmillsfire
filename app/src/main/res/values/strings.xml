@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LesMillFire</string>
+    <string name="loading">Loading...</string>
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_page_failed">Failed to load page</string>
+    <string name="error_ssl">Security error - invalid certificate</string>
+    <string name="retry">Retry</string>
+    <string name="website_url">https://lesmillsondemand.com/en-gb/</string>
+</resources>
