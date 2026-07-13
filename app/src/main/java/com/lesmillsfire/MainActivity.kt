@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
 
         // Video and Media
         settings.mediaPlaybackRequiresUserGesture = false
+        settings.setNeedInitialFocus(true)
 
         // Local Storage and Session Storage
         settings.allowFileAccess = true
@@ -142,8 +143,32 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Let WebView handle other keys (for focus navigation)
+        // Handle DPAD navigation explicitly for WebView
+        if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
+            keyCode == KeyEvent.KEYCODE_DPAD_RIGHT ||
+            keyCode == KeyEvent.KEYCODE_DPAD_UP ||
+            keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
+            keyCode == KeyEvent.KEYCODE_ENTER ||
+            keyCode == KeyEvent.KEYCODE_DPAD_CENTER
+        ) {
+            return webView.dispatchKeyEvent(event ?: return super.onKeyDown(keyCode, event))
+        }
+
         return super.onKeyDown(keyCode, event)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent?): Boolean {
+        event ?: return super.dispatchKeyEvent(event)
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
+            event.keyCode == KeyEvent.KEYCODE_ENTER
+        ) {
+            return webView.dispatchKeyEvent(event)
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onTouchEvent(event: MotionEvent?): Boolean {
