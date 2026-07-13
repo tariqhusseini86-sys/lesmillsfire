@@ -297,3 +297,5 @@ This project is provided as-is for personal use with the Les Mills On Demand ser
 **LesMillFire** is designed to bring the full Les Mills On Demand experience to Amazon Fire TV devices in the most lightweight and reliable way possible.
 
 For the best experience, use a Fire TV Stick with good WiFi connectivity to your router, and ensure your Les Mills On Demand account is current and active.
+#   l e s m i l l s f i r e  
+ 
